@@ -1,0 +1,30 @@
+# Lab 05 – FreeRTOS I/O Controller
+
+**Course:** Advanced Hardware Engineering  
+**Student:** Ronjon Sarker  
+**Hardware:** Nexys A7-100T FPGA  
+**Software:** Vivado 2025.2 and Vitis 2025.2
+
+## Question 1: Why tick_rate 1000?
+
+The FreeRTOS tick rate is configured to 1000 Hz to provide a timing resolution of 1 millisecond. This is important because the display_task requires a delay of 2 milliseconds to multiplex the seven-segment display correctly.
+
+With a tick rate of 100 Hz, each tick represents 10 milliseconds, which is insufficient for the required display refresh interval. Therefore, a tick rate of 1000 Hz provides better timing resolution and supports the periodic execution of tasks.
+
+## Question 2: Which task has the least free stack?
+
+The task with the least free stack can be identified using the stats command, which reports the stack high-water mark of each task.
+
+The shell_task is a possible candidate because it handles UART communication, command processing, string operations and formatted output. These operations can require significant stack memory.
+
+However, the actual task with the least free stack must be determined from the measured stack high-water marks. The measurement has not been verified in the available test results.
+
+## Question 3: What changes if display_task gets priority 1?
+
+Originally, the display_task has priority 3 and executes every 2 milliseconds to refresh the seven-segment display.
+
+Reducing its priority to 1 allows higher-priority tasks, such as input_task, logger_task and shell_task, to execute before it whenever they are ready.
+
+This can introduce delays and irregularities in the display refresh, potentially causing visible flickering or uneven brightness.
+
+Therefore, maintaining a higher priority for display_task is preferable for reliable and consistent display multiplexing.
